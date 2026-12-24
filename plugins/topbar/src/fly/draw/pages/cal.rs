@@ -73,20 +73,20 @@ pub(in crate::fly::draw) unsafe fn paint_cal(dc: HDC, w: i32, f_txt: HFONT, f_sm
         fill(dc, r(16, CAL_H - 2, w - 16, CAL_H - 1), pal().line, 0);
         SelectObject(dc, f_semi);
         let rems = &page.reminders;
-        text(dc, &format!("{} · {} {}", t!("Напоминания", "Reminders", ja: "リマインダー", pt: "Lembretes", zh: "提醒", es: "Recordatorios", tw: "提醒", uk: "Нагадування"), picked.2, month_title(picked.0, picked.1)), r(20, CAL_H + 6, w - 20, CAL_H + 34), pal().text, DT_LEFT);
+        text(dc, &format!("{} · {} {}", t!("Напоминания", "Reminders", vi: "Nhắc nhở", ja: "リマインダー", pt: "Lembretes", zh: "提醒", es: "Recordatorios", tw: "提醒", uk: "Нагадування"), picked.2, month_title(picked.0, picked.1)), r(20, CAL_H + 6, w - 20, CAL_H + 34), pal().text, DT_LEFT);
         let (inp, add) = (rem_input(w), rem_add(w));
         fill(dc, inp, mix(card, pal().text, 0.06), sc(10));
         SelectObject(dc, f_small);
         let typed = REM_TEXT.with_borrow(|t| t.clone());
         let inner = RECT { left: inp.left + sc(10), right: inp.right - sc(8), ..inp };
         if !ime::paint(dc, &typed, inner) {
-            text(dc, t!("Напр. 15:30 позвонить — Enter", "e.g. 15:30 call mum, then Enter", ja: "例: 15:30 電話 — Enter", pt: "ex.: 15:30 ligar — Enter", zh: "例如 15:30 打电话，回车", es: "p. ej., 15:30 llamar a mamá, luego Enter", tw: "例如：15:30 打電話，按 Enter", uk: "Напр. 15:30 зателефонувати — Enter"), inner, pal().dim, DT_LEFT);
+            text(dc, t!("Напр. 15:30 позвонить — Enter", "e.g. 15:30 call mum, then Enter", vi: "vd: 15:30 gọi mẹ, rồi Enter", ja: "例: 15:30 電話 — Enter", pt: "ex.: 15:30 ligar — Enter", zh: "例如 15:30 打电话，回车", es: "p. ej., 15:30 llamar a mamá, luego Enter", tw: "例如：15:30 打電話，按 Enter", uk: "Напр. 15:30 зателефонувати — Enter"), inner, pal().dim, DT_LEFT);
         }
         fill(dc, add, pal().accent, sc(10)); // g() only paints while hovered, so the button itself is drawn first
         g(Act::RemAdd, add, pal().accent, mix(pal().accent, pal().text, 0.25), sc(10));
-        text(dc, t!("Добавить", "Add", ja: "追加", pt: "Add", zh: "添加", es: "Agregar", tw: "新增", uk: "Додати"), add, pal().bg, DT_CENTER);
+        text(dc, t!("Добавить", "Add", vi: "Thêm", ja: "追加", pt: "Add", zh: "添加", es: "Agregar", tw: "新增", uk: "Додати"), add, pal().bg, DT_CENTER);
         if REM_PAST.get() {
-            text(dc, t!("Это время уже прошло: выберите другое", "That time has already passed: pick a later one", ja: "その時刻は過ぎています: 後の時刻を指定してください", pt: "Esse horário já passou: escolha um mais tarde", zh: "该时间已过：请选择之后的时间", es: "Esa hora ya pasó: elige una más tarde", tw: "該時間已過：請選擇較晚的時間", uk: "Цей час уже минув: виберіть інший"), r(20, CAL_H + 74, w - 20, CAL_H + 100), WARN, DT_LEFT);
+            text(dc, t!("Это время уже прошло: выберите другое", "That time has already passed: pick a later one", vi: "Thời gian đó đã qua: chọn thời gian muộn hơn", ja: "その時刻は過ぎています: 後の時刻を指定してください", pt: "Esse horário já passou: escolha um mais tarde", zh: "该时间已过：请选择之后的时间", es: "Esa hora ya pasó: elige una más tarde", tw: "該時間已過：請選擇較晚的時間", uk: "Цей час уже минув: виберіть інший"), r(20, CAL_H + 74, w - 20, CAL_H + 100), WARN, DT_LEFT);
         }
         for (i, rm) in rems.iter().take(REM_ROWS).enumerate() {
             let top = CAL_H + 74 + 30 * i as i32;
@@ -105,14 +105,14 @@ pub(in crate::fly::draw) unsafe fn paint_cal(dc: HDC, w: i32, f_txt: HFONT, f_sm
         // notifications
         fill(dc, r(16, NOTE_Y - 2, w - 16, NOTE_Y - 1), pal().line, 0);
         SelectObject(dc, f_semi);
-        text(dc, t!("Уведомления", "Notifications", ja: "通知", pt: "Notificações", zh: "通知", es: "Notificaciones", de: "Benachrichtigungen", tr: "Bildirimler", tw: "通知", ko: "알림", uk: "Сповіщення"), r(20, NOTE_Y + 6, w - 120, NOTE_Y + 34), pal().text, DT_LEFT);
+        text(dc, t!("Уведомления", "Notifications", vi: "Thông báo", ja: "通知", pt: "Notificações", zh: "通知", es: "Notificaciones", de: "Benachrichtigungen", tr: "Bildirimler", tw: "通知", ko: "알림", uk: "Сповіщення"), r(20, NOTE_Y + 6, w - 120, NOTE_Y + 34), pal().text, DT_LEFT);
         let list = &page.notes;
         match list.as_deref() {
             Some(notes @ [_, ..]) => {
                 let clear = r(w - 110, NOTE_Y + 6, w - 16, NOTE_Y + 34);
                 g(Act::NoteClear, clear, pal().bg, pal().hover, sc(8));
                 SelectObject(dc, f_small);
-                text(dc, t!("Очистить", "Clear all", ja: "すべて消去", pt: "Limpar tudo", zh: "全部清除", es: "Borrar todo", de: "Alle löschen", fr: "Tout effacer", tr: "Hepsini temizle", tw: "全部清除", uk: "Очистити"), clear, pal().dim, DT_CENTER);
+                text(dc, t!("Очистить", "Clear all", vi: "Xóa tất cả", ja: "すべて消去", pt: "Limpar tudo", zh: "全部清除", es: "Borrar todo", de: "Alle löschen", fr: "Tout effacer", tr: "Hepsini temizle", tw: "全部清除", uk: "Очистити"), clear, pal().dim, DT_CENTER);
                 if READING.get().is_none() && page.total > crate::notif::ROWS {
                     let height = NOTES_H - 48;
                     let thumb = (height * crate::notif::ROWS as i32 / page.total as i32).max(12);
@@ -149,7 +149,7 @@ pub(in crate::fly::draw) unsafe fn paint_cal(dc: HDC, w: i32, f_txt: HFONT, f_sm
             }
             other => {
                 SelectObject(dc, f_small);
-                let msg = if other.is_some() { t!("Новых уведомлений нет", "No new notifications", ja: "新しい通知はありません", pt: "Nenhuma notificação nova", zh: "没有新通知", es: "No hay notificaciones nuevas", de: "Keine neuen Benachrichtigungen", fr: "Aucune nouvelle notification", tr: "Yeni bildirim yok", tw: "沒有新通知", uk: "Нових сповіщень немає") } else { t!("Windows не отдаёт уведомления", "Windows does not share notifications", ja: "Windows が通知を共有していません", pt: "O Windows não compartilha as notificações", zh: "Windows 未提供通知", es: "Windows no comparte las notificaciones", de: "Windows gibt keine Benachrichtigungen weiter", fr: "Windows ne partage pas les notifications", tr: "Windows bildirimleri paylaşmıyor", tw: "Windows 未提供通知", uk: "Windows не передає сповіщення") };
+                let msg = if other.is_some() { t!("Новых уведомлений нет", "No new notifications", vi: "Không có thông báo mới", ja: "新しい通知はありません", pt: "Nenhuma notificação nova", zh: "没有新通知", es: "No hay notificaciones nuevas", de: "Keine neuen Benachrichtigungen", fr: "Aucune nouvelle notification", tr: "Yeni bildirim yok", tw: "沒有新通知", uk: "Нових сповіщень немає") } else { t!("Windows не отдаёт уведомления", "Windows does not share notifications", vi: "Windows không chia sẻ thông báo", ja: "Windows が通知を共有していません", pt: "O Windows não compartilha as notificações", zh: "Windows 未提供通知", es: "Windows no comparte las notificaciones", de: "Windows gibt keine Benachrichtigungen weiter", fr: "Windows ne partage pas les notifications", tr: "Windows bildirimleri paylaşmıyor", tw: "Windows 未提供通知", uk: "Windows не передає сповіщення") };
                 text(dc, msg, r(16, NOTE_Y + 72, w - 16, NOTE_Y + 100), pal().dim, DT_CENTER);
             }
         }

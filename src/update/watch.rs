@@ -46,7 +46,7 @@ pub(super) fn save_state(latest: Option<&str>, note: &str) {
 /// - Timer ends offline -> stop timer and wait for internet to come back, then check immediately.
 pub(crate) fn autoupdate_watch() -> Result<String, String> {
     if !autoupdate_enabled() {
-        return Ok(t!("автообновление отключено", "autoupdate: disabled", ja: "自動更新: 無効", pt: "autoupdate: desativado", zh: "自动更新：已禁用", es: "autoupdate: desactivado", de: "autoupdate: deaktiviert", fr: "autoupdate : désactivé", tr: "autoupdate: devre dışı", tw: "自動更新：已停用", ko: "자동 업데이트: 사용 안 함", uk: "автооновлення: вимкнено").into());
+        return Ok(t!("автообновление отключено", "autoupdate: disabled", vi: "autoupdate: đã tắt", ja: "自動更新: 無効", pt: "autoupdate: desativado", zh: "自动更新：已禁用", es: "autoupdate: desactivado", de: "autoupdate: deaktiviert", fr: "autoupdate : désactivé", tr: "autoupdate: devre dışı", tw: "自動更新：已停用", ko: "자동 업데이트: 사용 안 함", uk: "автооновлення: вимкнено").into());
     }
     let Some(_lock) = WatchLock::acquire() else {
         return Ok("autoupdate watch: already running".into());
@@ -56,7 +56,7 @@ pub(crate) fn autoupdate_watch() -> Result<String, String> {
     let mut notified_ver: Option<String> = None;
     loop {
         if !autoupdate_enabled() {
-            return Ok(t!("автообновление отключено", "autoupdate: disabled", ja: "自動更新: 無効", pt: "autoupdate: desativado", zh: "自动更新：已禁用", es: "autoupdate: desactivado", de: "autoupdate: deaktiviert", fr: "autoupdate : désactivé", tr: "autoupdate: devre dışı", tw: "自動更新：已停用", ko: "자동 업데이트: 사용 안 함", uk: "автооновлення: вимкнено").into());
+            return Ok(t!("автообновление отключено", "autoupdate: disabled", vi: "autoupdate: đã tắt", ja: "自動更新: 無効", pt: "autoupdate: desativado", zh: "自动更新：已禁用", es: "autoupdate: desactivado", de: "autoupdate: deaktiviert", fr: "autoupdate : désactivé", tr: "autoupdate: devre dışı", tw: "自動更新：已停用", ko: "자동 업데이트: 사용 안 함", uk: "автооновлення: вимкнено").into());
         }
         if phase == schedule::Phase::CheckNow {
             if !internet_online() {

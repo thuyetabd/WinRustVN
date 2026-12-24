@@ -12,12 +12,12 @@ use winrust_common::{t, tf};
 
 pub(super) fn denied(h: HWND) {
     let e = std::io::Error::last_os_error();
-    info(h, &format!("{e}\n\n{}", t!("Нужны права администратора: меню «Действие».", "Administrator rights are needed: see the Action menu.", tw: "需要系統管理員權限：請見「動作」選單。", uk: "Потрібні права адміністратора: меню «Дія».", es: "Se necesitan derechos de administrador: consulte el menú Acción.")));
+    info(h, &format!("{e}\n\n{}", t!("Нужны права администратора: меню «Действие».", "Administrator rights are needed: see the Action menu.", vi: "Cần quyền quản trị viên: xem menu Hành động.", tw: "需要系統管理員權限：請見「動作」選單。", uk: "Потрібні права адміністратора: меню «Дія».", es: "Se necesitan derechos de administrador: consulte el menú Acción.")));
 }
 
 pub(super) fn rename(h: HWND) {
     let Some(v) = current(h) else { return };
-    let Some(label) = prompt(h, t!("Новая метка тома", "New volume label", tw: "新磁碟區標籤", uk: "Нова мітка тома", es: "Etiqueta del nuevo volumen"), &v.label) else { return };
+    let Some(label) = prompt(h, t!("Новая метка тома", "New volume label", vi: "Nhãn ổ đĩa mới", tw: "新磁碟區標籤", uk: "Нова мітка тома", es: "Etiqueta del nuevo volumen"), &v.label) else { return };
     if unsafe { SetVolumeLabelW(w(&v.guid).as_ptr(), w(&label).as_ptr()) } == 0 {
         denied(h);
     }
@@ -35,21 +35,21 @@ pub(super) fn letter(h: HWND) {
     let Some(v) = current(h) else { return };
     let system = std::env::var("SystemDrive").unwrap_or_else(|_| "C:".into()) + "\\";
     if v.mount.eq_ignore_ascii_case(&system) {
-        return info(h, t!("Букву системного диска менять нельзя", "The system drive keeps its letter", tw: "無法變更系統磁碟機的代號", uk: "Літеру системного диска змінювати не можна", es: "La unidad del sistema conserva su letra"));
+        return info(h, t!("Букву системного диска менять нельзя", "The system drive keeps its letter", vi: "Ổ đĩa hệ thống giữ nguyên ký tự ổ đĩa", tw: "無法變更系統磁碟機的代號", uk: "Літеру системного диска змінювати не можна", es: "La unidad del sistema conserva su letra"));
     }
     if !v.mount.is_empty() && v.mount.len() != 3 {
-        return info(h, t!("Том подключён в папку, здесь его не переназначить", "The volume is mounted in a folder; it cannot be changed here", tw: "此磁碟區已掛接至資料夾，無法在此變更", uk: "Том підключено до теки, тут його не перепризначити", es: "El volumen está montado en una carpeta; no se puede cambiar aquí"));
+        return info(h, t!("Том подключён в папку, здесь его не переназначить", "The volume is mounted in a folder; it cannot be changed here", vi: "Ổ đĩa được gắn trong một thư mục; không thể thay đổi tại đây", tw: "此磁碟區已掛接至資料夾，無法在此變更", uk: "Том підключено до теки, тут його не перепризначити", es: "El volumen está montado en una carpeta; no se puede cambiar aquí"));
     }
-    let Some(s) = prompt(h, t!("Новая буква (пусто — убрать)", "New letter (empty removes it)", tw: "新磁碟機代號 (留空以移除)", uk: "Нова літера (порожньо — прибрати)", es: "Nueva letra (vacío la quita)"), v.mount.get(..1).unwrap_or("")) else { return };
+    let Some(s) = prompt(h, t!("Новая буква (пусто — убрать)", "New letter (empty removes it)", vi: "Ký tự mới (để trống sẽ gỡ bỏ)", tw: "新磁碟機代號 (留空以移除)", uk: "Нова літера (порожньо — прибрати)", es: "Nueva letra (vacío la quita)"), v.mount.get(..1).unwrap_or("")) else { return };
     let new = if s.trim().is_empty() {
         None
     } else {
         match mount_point(&s) {
             Some(m) if unsafe { GetLogicalDrives() } & (1 << (m.as_bytes()[0] - b'A')) == 0 => Some(m),
-            _ => return info(h, t!("Эта буква занята или не подходит", "That letter is taken or not valid", tw: "此磁碟機代號已被使用或無效", uk: "Ця літера зайнята або не підходить", es: "Esa letra está ocupada o no es válida")),
+            _ => return info(h, t!("Эта буква занята или не подходит", "That letter is taken or not valid", vi: "Ký tự đó đã được dùng hoặc không hợp lệ", tw: "此磁碟機代號已被使用或無效", uk: "Ця літера зайнята або не підходить", es: "Esa letra está ocupada o no es válida")),
         }
     };
-    if !v.mount.is_empty() && !confirm(h, &tf!("Программы, которые обращаются к {}, перестанут находить файлы. Продолжить?", "Programs that use {} will no longer find their files. Continue?", tw: "使用 {} 的程式將無法再找到檔案。確定要繼續嗎？", uk: "Програми, які звертаються до {}, перестануть знаходити файли. Продовжити?", es: "Los programas que usan {} dejarán de encontrar sus archivos. ¿Continuar?", v.mount)) {
+    if !v.mount.is_empty() && !confirm(h, &tf!("Программы, которые обращаются к {}, перестанут находить файлы. Продолжить?", "Programs that use {} will no longer find their files. Continue?", vi: "Các chương trình dùng {} sẽ không tìm thấy tệp của chúng nữa. Tiếp tục?", tw: "使用 {} 的程式將無法再找到檔案。確定要繼續嗎？", uk: "Програми, які звертаються до {}, перестануть знаходити файли. Продовжити?", es: "Los programas que usan {} dejarán de encontrar sus archivos. ¿Continuar?", v.mount)) {
         return;
     }
     if !v.mount.is_empty() && !still_there(h, &v) {
@@ -92,7 +92,7 @@ pub(super) fn target(h: HWND) -> Option<(Volume, char)> {
     match destructible(&v.mount, &system, &exe) {
         Some(c) => Some((v, c)),
         None => {
-            info(h, t!("Здесь можно менять только тома с буквой, кроме системного", "Only lettered volumes other than the system one can be changed here", tw: "此處僅能變更系統磁碟區以外、具有磁碟機代號的磁碟區", uk: "Тут можна змінювати лише томи з літерою, окрім системного", es: "Solo se pueden cambiar aquí volúmenes con letra distintos del del sistema"));
+            info(h, t!("Здесь можно менять только тома с буквой, кроме системного", "Only lettered volumes other than the system one can be changed here", vi: "Chỉ có thể thay đổi tại đây các ổ đĩa có ký tự, trừ ổ đĩa hệ thống", tw: "此處僅能變更系統磁碟區以外、具有磁碟機代號的磁碟區", uk: "Тут можна змінювати лише томи з літерою, окрім системного", es: "Solo se pueden cambiar aquí volúmenes con letra distintos del del sistema"));
             None
         }
     }
@@ -103,14 +103,14 @@ pub(super) fn still_there(h: HWND, v: &Volume) -> bool {
     let mut guid = [0u16; 64];
     let same = unsafe { GetVolumeNameForVolumeMountPointW(w(&v.mount).as_ptr(), guid.as_mut_ptr(), 64) } != 0 && from_w(&guid).eq_ignore_ascii_case(&v.guid);
     if !same {
-        info(h, &tf!("Диск {} сменился, список обновлён. Ничего не изменено.", "Drive {} has changed, the list was refreshed. Nothing was done.", tw: "磁碟機 {} 已變更，清單已重新整理。未進行任何修改。", uk: "Диск {} змінився, список оновлено. Нічого не змінено.", es: "La unidad {} ha cambiado, se actualizó la lista. No se hizo nada.", v.mount));
+        info(h, &tf!("Диск {} сменился, список обновлён. Ничего не изменено.", "Drive {} has changed, the list was refreshed. Nothing was done.", vi: "Ổ đĩa {} đã thay đổi, danh sách đã được làm mới. Không có gì được thực hiện.", tw: "磁碟機 {} 已變更，清單已重新整理。未進行任何修改。", uk: "Диск {} змінився, список оновлено. Нічого не змінено.", es: "La unidad {} ha cambiado, se actualizó la lista. No se hizo nada.", v.mount));
         load();
     }
     same
 }
 
 pub(super) fn typed_letter(h: HWND, what: &str, letter: char) -> bool {
-    let ask = tf!("{what} Введите {letter}, чтобы подтвердить", "{what} Type {letter} to confirm", tw: "{what} 請輸入 {letter} 以確認", uk: "{what} Введіть {letter}, щоб підтвердити", es: "{what} Escriba {letter} para confirmar");
+    let ask = tf!("{what} Введите {letter}, чтобы подтвердить", "{what} Type {letter} to confirm", vi: "{what} Nhập {letter} để xác nhận", tw: "{what} 請輸入 {letter} 以確認", uk: "{what} Введіть {letter}, щоб підтвердити", es: "{what} Escriba {letter} para confirmar");
     prompt(h, &ask, "").is_some_and(|s| s.trim().eq_ignore_ascii_case(&letter.to_string()))
 }
 
@@ -126,7 +126,7 @@ pub(super) fn storage(h: HWND, command: String) {
         .output();
     match out {
         Ok(o) if o.status.success() => {}
-        Ok(o) => info(h, &format!("{}\n\n{}", String::from_utf8_lossy(&o.stdout).trim(), t!("Возможно, нужны права администратора: меню «Действие».", "Administrator rights may be needed: see the Action menu.", tw: "可能需要系統管理員權限：請見「動作」選單。", uk: "Можливо, потрібні права адміністратора: див. меню «Дія».", es: "Pueden necesitarse derechos de administrador: consulte el menú Acción."))),
+        Ok(o) => info(h, &format!("{}\n\n{}", String::from_utf8_lossy(&o.stdout).trim(), t!("Возможно, нужны права администратора: меню «Действие».", "Administrator rights may be needed: see the Action menu.", vi: "Có thể cần quyền quản trị viên: xem menu Hành động.", tw: "可能需要系統管理員權限：請見「動作」選單。", uk: "Можливо, потрібні права адміністратора: див. меню «Дія».", es: "Pueden necesitarse derechos de administrador: consulte el menú Acción."))),
         Err(e) => info(h, &e.to_string()),
     }
     load();
@@ -140,14 +140,14 @@ pub(super) fn format_volume(h: HWND) {
     // Windows' own dialog: it shows what will be lost and asks again
     let code = unsafe { SHFormatDrive(h, (c as u8 - b'A') as u32, SHFMT_ID_DEFAULT, 0) };
     if code == SHFMT_ERROR || code == SHFMT_NOFORMAT {
-        info(h, t!("Форматирование не выполнено (нужны права администратора?)", "Not formatted (administrator rights needed?)", tw: "未完成格式化 (是否需要系統管理員權限？)", uk: "Форматування не виконано (потрібні права адміністратора?)", es: "Sin formatear (¿se necesitan derechos de administrador?)"));
+        info(h, t!("Форматирование не выполнено (нужны права администратора?)", "Not formatted (administrator rights needed?)", vi: "Chưa định dạng (cần quyền quản trị viên?)", tw: "未完成格式化 (是否需要系統管理員權限？)", uk: "Форматування не виконано (потрібні права адміністратора?)", es: "Sin formatear (¿se necesitan derechos de administrador?)"));
     }
     load();
 }
 
 pub(super) fn delete(h: HWND) {
     let Some((v, c)) = target(h) else { return };
-    let what = tf!("Удалить раздел {c}: «{}» и все файлы на нём? Это не отменить.", "Delete partition {c}: '{}' and every file on it? This cannot be undone.", tw: "要刪除磁碟分割 {c}:「{}」及其上的所有檔案嗎？此操作無法復原。", uk: "Видалити розділ {c}: «{}» і всі файли на ньому? Цю дію не можна скасувати.", es: "¿Eliminar la partición {c}: «{}» y todos sus archivos? Esto no se puede deshacer.", v.label);
+    let what = tf!("Удалить раздел {c}: «{}» и все файлы на нём? Это не отменить.", "Delete partition {c}: '{}' and every file on it? This cannot be undone.", vi: "Xóa phân vùng {c}: '{}' và mọi tệp trên đó? Không thể hoàn tác.", tw: "要刪除磁碟分割 {c}:「{}」及其上的所有檔案嗎？此操作無法復原。", uk: "Видалити розділ {c}: «{}» і всі файли на ньому? Цю дію не можна скасувати.", es: "¿Eliminar la partición {c}: «{}» y todos sus archivos? Esto no se puede deshacer.", v.label);
     if confirm(h, &what) && typed_letter(h, &what, c) && still_there(h, &v) {
         storage(h, format!("Remove-Partition -DriveLetter {c} -Confirm:$false"));
     }
@@ -161,9 +161,9 @@ pub fn gigabytes(s: &str) -> Option<u64> {
 
 pub(super) fn resize(h: HWND) {
     let Some((v, c)) = target(h) else { return };
-    let Some(s) = prompt(h, &tf!("Новый размер {c}: в гигабайтах", "New size of {c}: in gigabytes", tw: "{c}: 的新大小 (GB)", uk: "Новий розмір {c}: у гігабайтах", es: "Nuevo tamaño de {c}: en gigabytes"), "") else { return };
-    let Some(bytes) = gigabytes(&s) else { return info(h, t!("Это не размер", "That is not a size", tw: "這不是有效的大小", uk: "Це не розмір", es: "Ese no es un tamaño")) };
-    let what = tf!("Изменить размер {c}: на {s} ГБ?", "Resize {c}: to {s} GB?", tw: "要將 {c}: 調整大小為 {s} GB 嗎？", uk: "Змінити розмір {c}: на {s} ГБ?", es: "¿Cambiar {c}: a {s} GB?");
+    let Some(s) = prompt(h, &tf!("Новый размер {c}: в гигабайтах", "New size of {c}: in gigabytes", vi: "Kích thước mới của {c}: tính bằng gigabyte", tw: "{c}: 的新大小 (GB)", uk: "Новий розмір {c}: у гігабайтах", es: "Nuevo tamaño de {c}: en gigabytes"), "") else { return };
+    let Some(bytes) = gigabytes(&s) else { return info(h, t!("Это не размер", "That is not a size", vi: "Đó không phải là kích thước", tw: "這不是有效的大小", uk: "Це не розмір", es: "Ese no es un tamaño")) };
+    let what = tf!("Изменить размер {c}: на {s} ГБ?", "Resize {c}: to {s} GB?", vi: "Thay đổi kích thước {c}: thành {s} GB?", tw: "要將 {c}: 調整大小為 {s} GB 嗎？", uk: "Змінити розмір {c}: на {s} ГБ?", es: "¿Cambiar {c}: a {s} GB?");
     if confirm(h, &what) && typed_letter(h, &what, c) && still_there(h, &v) {
         storage(h, format!("Resize-Partition -DriveLetter {c} -Size {bytes}"));
     }
@@ -173,18 +173,18 @@ pub(super) fn resize(h: HWND) {
 pub(super) fn create(h: HWND) {
     let row = selected(list_h());
     let Some(n) = HEADS.with_borrow(|v| v.iter().find(|d| Some(d.0) == row).map(|d| d.1)) else {
-        return info(h, t!("Выберите строку диска", "Select a disk line", tw: "請選擇磁碟列", uk: "Виберіть рядок диска", es: "Seleccione una línea de disco"));
+        return info(h, t!("Выберите строку диска", "Select a disk line", vi: "Chọn một dòng ổ đĩa", tw: "請選擇磁碟列", uk: "Виберіть рядок диска", es: "Seleccione una línea de disco"));
     };
-    let Some(s) = prompt(h, t!("Размер в гигабайтах (пусто — всё свободное)", "Size in gigabytes (empty = all free space)", tw: "大小 (GB，留空代表使用全部可用空間)", uk: "Розмір у гігабайтах (порожньо — усе вільне)", es: "Tamaño en gigabytes (vacío = todo el espacio libre)"), "") else { return };
+    let Some(s) = prompt(h, t!("Размер в гигабайтах (пусто — всё свободное)", "Size in gigabytes (empty = all free space)", vi: "Kích thước tính bằng gigabyte (để trống = toàn bộ dung lượng trống)", tw: "大小 (GB，留空代表使用全部可用空間)", uk: "Розмір у гігабайтах (порожньо — усе вільне)", es: "Tamaño en gigabytes (vacío = todo el espacio libre)"), "") else { return };
     let size = if s.trim().is_empty() {
         "-UseMaximumSize".to_string()
     } else {
         match gigabytes(&s) {
             Some(b) => format!("-Size {b}"),
-            None => return info(h, t!("Это не размер", "That is not a size", tw: "這不是有效的大小", uk: "Це не розмір", es: "Ese no es un tamaño")),
+            None => return info(h, t!("Это не размер", "That is not a size", vi: "Đó không phải là kích thước", tw: "這不是有效的大小", uk: "Це не розмір", es: "Ese no es un tamaño")),
         }
     };
-    if confirm(h, &tf!("Создать новый том NTFS на диске {n}?", "Create a new NTFS volume on disk {n}?", tw: "要在磁碟 {n} 上建立新的 NTFS 磁碟區嗎？", uk: "Створити новий том NTFS на диску {n}?", es: "¿Crear un nuevo volumen NTFS en el disco {n}?")) {
+    if confirm(h, &tf!("Создать новый том NTFS на диске {n}?", "Create a new NTFS volume on disk {n}?", vi: "Tạo ổ đĩa NTFS mới trên đĩa {n}?", tw: "要在磁碟 {n} 上建立新的 NTFS 磁碟區嗎？", uk: "Створити новий том NTFS на диску {n}?", es: "¿Crear un nuevo volumen NTFS en el disco {n}?")) {
         // only the partition made here is formatted
         storage(h, format!("New-Partition -DiskNumber {n} {size} -AssignDriveLetter | Format-Volume -FileSystem NTFS -Confirm:$false"));
     }

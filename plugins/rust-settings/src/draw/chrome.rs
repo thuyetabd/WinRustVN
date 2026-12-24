@@ -13,7 +13,7 @@ pub(super) unsafe fn paint_home(mem: HDC, a: &App, t: &Theme, cw: i32, ch: i32) 
         let glued = home::FX.with_borrow_mut(|f| f.morph()).filter(|m| !m.2).map(|m| m.0);
         let head = home::FX.with_borrow_mut(|f| f.appear(0, 0.4));
         let top = p(22) - scroll - ((1.0 - home::ease_out(head)) * p(16) as f32) as i32;
-        let name = t!("Параметры", "Settings", ja: "設定", pt: "Configurações", zh: "设置", es: "Configuración", de: "Einstellungen", fr: "Paramètres", tr: "Ayarlar", tw: "設定", uk: "Параметри");
+        let name = t!("Параметры", "Settings", vi: "Cài đặt", ja: "設定", pt: "Configurações", zh: "设置", es: "Configuración", de: "Einstellungen", fr: "Paramètres", tr: "Ayarlar", tw: "設定", uk: "Параметри");
         let hr = RECT { left: 0, top, right: cw, bottom: top + p(56) };
         text(mem, title, name, hr, mix(t.bg, t.fg, head), DT_CENTER);
         let tgl = layout_toggle_rect(cw, a.dpi, false, scroll);
@@ -82,7 +82,7 @@ pub(super) unsafe fn paint_sidebar(mem: HDC, a: &App, t: &Theme, cw: i32, ch: i3
         let side = p(SIDE);
         shape(mem, RECT { left: 0, top: 0, right: side, bottom: ch }, t.side, 0);
         shape(mem, RECT { left: side, top: 0, right: side + 1, bottom: ch }, t.sep, 0);
-        let name = t!("Параметры", "Settings", ja: "設定", pt: "Configurações", zh: "设置", es: "Configuración", de: "Einstellungen", fr: "Paramètres", tr: "Ayarlar", tw: "設定", ko: "설정", uk: "Параметри");
+        let name = t!("Параметры", "Settings", vi: "Cài đặt", ja: "設定", pt: "Configurações", zh: "设置", es: "Configuración", de: "Einstellungen", fr: "Paramètres", tr: "Ayarlar", tw: "設定", ko: "설정", uk: "Параметри");
         text(mem, section, name, RECT { left: p(16), top: p(10), right: side - p(52), bottom: p(44) }, t.dim, DT_LEFT);
         let tgl = layout_toggle_rect(cw, a.dpi, true, 0);
         shape(mem, tgl, if a.layout_hover { mix(t.card, t.fg, 0.12) } else { t.card }, rd(16));

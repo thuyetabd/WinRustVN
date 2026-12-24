@@ -238,7 +238,7 @@ pub(super) fn bt_toggle_conn(dev: BtDev, connect: bool) {
             let msg = if connect {
                 tf!(
                     "«{}» подключается сам, когда включён",
-                    "\"{}\" connects by itself when it is on",
+                    "\"{}\" connects by itself when it is on", vi: "\"{}\" tự kết nối khi bật",
                     ja: "「{}」は電源が入っていると自動で接続されます",
                     pt: "\"{}\" conecta sozinho quando está ligado",
                     zh: "“{}”开启后会自行连接",
@@ -252,7 +252,7 @@ pub(super) fn bt_toggle_conn(dev: BtDev, connect: bool) {
             } else {
                 tf!(
                     "Не удалось отключить «{}»",
-                    "Could not disconnect \"{}\"",
+                    "Could not disconnect \"{}\"", vi: "Không thể ngắt kết nối \"{}\"",
                     ja: "「{}」を切断できませんでした",
                     pt: "Não foi possível desconectar \"{}\"",
                     zh: "无法断开“{}”",

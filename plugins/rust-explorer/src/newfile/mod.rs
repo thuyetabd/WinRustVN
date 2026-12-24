@@ -55,7 +55,7 @@ fn invalidate_cache() {
 /// Every registered "New" type, sorted by its display name, behind the built-in New folder.
 pub(super) fn kinds() -> Vec<Kind> {
     let mut out = vec![Kind { ext: String::new(), label: new_folder_label().into(), base: new_folder_label().into(), action: Action::Directory }];
-    let new_word = t!("Новый", "New", ja: "新しい", pt: "Novo", zh: "新建", es: "Nuevo", de: "Neu", fr: "Nouveau", tr: "Yeni", tw: "新增", uk: "Новий");
+    let new_word = t!("Новый", "New", vi: "Mới", ja: "新しい", pt: "Novo", zh: "新建", es: "Nuevo", de: "Neu", fr: "Nouveau", tr: "Yeni", tw: "新增", uk: "Новий");
     let raw = raw_kinds();
     let has_txt = raw.iter().any(|r| r.ext.eq_ignore_ascii_case(".txt"));
     let mut files: Vec<Kind> = raw.iter().map(|r| Kind {
@@ -121,7 +121,7 @@ pub(super) unsafe fn populate(new: HMENU) -> Choices {
         }
     }
     menu::sep(new);
-    menu::item(new, NEW_TYPE_ID as usize, "\u{E710}", t!("Добавить тип файла…", "Add new file type…", ja: "ファイルの種類を追加…", pt: "Adicionar tipo de arquivo…", zh: "新建文件类型…", es: "Agregar tipo de archivo…", de: "Dateityp hinzufügen…", fr: "Ajouter un type de fichier…", tr: "Dosya türü ekle…", tw: "新增檔案類型…", uk: "Додати новий тип файлу…"), false);
+    menu::item(new, NEW_TYPE_ID as usize, "\u{E710}", t!("Добавить тип файла…", "Add new file type…", vi: "Thêm loại tệp mới…", ja: "ファイルの種類を追加…", pt: "Adicionar tipo de arquivo…", zh: "新建文件类型…", es: "Agregar tipo de archivo…", de: "Dateityp hinzufügen…", fr: "Ajouter un type de fichier…", tr: "Dosya türü ekle…", tw: "新增檔案類型…", uk: "Додати новий тип файлу…"), false);
     Choices { kinds: new_kinds, icons: new_icons }
 }
 

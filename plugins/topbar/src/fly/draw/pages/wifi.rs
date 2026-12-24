@@ -16,14 +16,14 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
         } else if !NET_READY.get() {
             None
         } else if NO_ACCESS.get() {
-            Some((t!("Список сетей: включите геолокацию в Windows", "Turn on Windows location to see networks", ja: "一覧には Windows の位置情報が必要です", pt: "Ative a localização para ver as redes", zh: "请开启 Windows 定位以查看网络", es: "Activa la ubicación de Windows para ver las redes", de: "Standort in Windows aktivieren, um Netzwerke zu sehen", fr: "Activez la localisation Windows pour voir les réseaux", tr: "Ağları görmek için Windows konum hizmetini aç", tw: "請開啟 Windows 定位以檢視網路", uk: "Список мереж: увімкніть геолокацію у Windows").into(), pal().dim))
+            Some((t!("Список сетей: включите геолокацию в Windows", "Turn on Windows location to see networks", vi: "Bật vị trí Windows để xem mạng", ja: "一覧には Windows の位置情報が必要です", pt: "Ative a localização para ver as redes", zh: "请开启 Windows 定位以查看网络", es: "Activa la ubicación de Windows para ver las redes", de: "Standort in Windows aktivieren, um Netzwerke zu sehen", fr: "Activez la localisation Windows pour voir les réseaux", tr: "Ağları görmek için Windows konum hizmetini aç", tw: "請開啟 Windows 定位以檢視網路", uk: "Список мереж: увімкніть геолокацію у Windows").into(), pal().dim))
         } else {
             match state {
                 Link::Wifi(_) => None,
-                Link::NoInternet(_) => Some((t!("Подключено, но интернета нет", "Connected, no internet", ja: "接続済み、インターネットなし", pt: "Conectado, sem internet", zh: "已连接，无 Internet", es: "Conectado, sin internet", de: "Verbunden, kein Internet", fr: "Connecté, sans accès à Internet", tr: "Bağlı, internet yok", tw: "已連線，沒有網際網路", uk: "Підключено, але інтернету немає").to_string(), WARN)),
-                Link::Cable => Some((t!("Интернет по кабелю", "Online over a cable", ja: "有線でオンライン", pt: "Online por cabo", zh: "有线联网", es: "En línea por cable", de: "Online über Kabel", fr: "Connecté par câble", tr: "Kablolu bağlantı çevrimiçi", tw: "有線網路連線", uk: "Інтернет через кабель").into(), pal().dim)),
-                Link::Offline if on => Some((t!("Не подключено", "Not connected", ja: "未接続", pt: "Não conectado", zh: "未连接", es: "No conectado", de: "Nicht verbunden", fr: "Non connecté", tr: "Bağlı değil", tw: "未連線", uk: "Не підключено").into(), pal().dim)),
-                Link::Offline => Some((t!("Выключен", "Turned off", ja: "オフ", pt: "Desligado", zh: "已关闭", es: "Apagado", de: "Ausgeschaltet", fr: "Désactivé", tr: "Kapatıldı", tw: "已關閉", uk: "Вимкнено").into(), pal().dim)),
+                Link::NoInternet(_) => Some((t!("Подключено, но интернета нет", "Connected, no internet", vi: "Đã kết nối, không có internet", ja: "接続済み、インターネットなし", pt: "Conectado, sem internet", zh: "已连接，无 Internet", es: "Conectado, sin internet", de: "Verbunden, kein Internet", fr: "Connecté, sans accès à Internet", tr: "Bağlı, internet yok", tw: "已連線，沒有網際網路", uk: "Підключено, але інтернету немає").to_string(), WARN)),
+                Link::Cable => Some((t!("Интернет по кабелю", "Online over a cable", vi: "Trực tuyến qua cáp", ja: "有線でオンライン", pt: "Online por cabo", zh: "有线联网", es: "En línea por cable", de: "Online über Kabel", fr: "Connecté par câble", tr: "Kablolu bağlantı çevrimiçi", tw: "有線網路連線", uk: "Інтернет через кабель").into(), pal().dim)),
+                Link::Offline if on => Some((t!("Не подключено", "Not connected", vi: "Chưa kết nối", ja: "未接続", pt: "Não conectado", zh: "未连接", es: "No conectado", de: "Nicht verbunden", fr: "Non connecté", tr: "Bağlı değil", tw: "未連線", uk: "Не підключено").into(), pal().dim)),
+                Link::Offline => Some((t!("Выключен", "Turned off", vi: "Đã tắt", ja: "オフ", pt: "Desligado", zh: "已关闭", es: "Apagado", de: "Ausgeschaltet", fr: "Désactivé", tr: "Kapatıldı", tw: "已關閉", uk: "Вимкнено").into(), pal().dim)),
             }
         };
         SelectObject(dc, f_title);
@@ -62,7 +62,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
         if let Some((i, p)) = pass {
             let name = NETS.with_borrow(|n| n.get(i).map(|n| n.ssid.clone()).unwrap_or_default());
             SelectObject(dc, f_txt);
-            text(dc, &tf!("Пароль для «{name}»", "Password for “{name}”", ja: "「{name}」のパスワード", pt: "Senha de “{name}”", zh: "“{name}”的密码", es: "Contraseña para «{name}»", de: "Kennwort für „{name}“", fr: "Mot de passe de « {name} »", tr: "\"{name}\" parolası", tw: "「{name}」的密碼", uk: "Пароль для «{name}»"), r(18, 62, w - 18, 84), pal().text, DT_LEFT);
+            text(dc, &tf!("Пароль для «{name}»", "Password for “{name}”", vi: "Mật khẩu cho “{name}”", ja: "「{name}」のパスワード", pt: "Senha de “{name}”", zh: "“{name}”的密码", es: "Contraseña para «{name}»", de: "Kennwort für „{name}“", fr: "Mot de passe de « {name} »", tr: "\"{name}\" parolası", tw: "「{name}」的密碼", uk: "Пароль для «{name}»"), r(18, 62, w - 18, 84), pal().text, DT_LEFT);
             fill(dc, r(16, 90, w - 16, 128), pal().accent, sc(10));
             fill(dc, r(18, 92, w - 18, 126), card, sc(8));
             let dots = "•".repeat(p.chars().count());
@@ -77,7 +77,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
             }
             BUSY.set(true);
             SelectObject(dc, f_small);
-            text(dc, t!("Enter — подключиться · Esc — отмена", "Enter — connect · Esc — cancel", ja: "Enter — 接続 · Esc — キャンセル", pt: "Enter — conectar · Esc — cancelar", zh: "Enter — 连接 · Esc — 取消", es: "Enter — conectar · Esc — cancelar", de: "Enter — verbinden · Esc — abbrechen", fr: "Entrée — connecter · Échap — annuler", tr: "Enter - bağlan · Esc - iptal", tw: "Enter — 連線 · Esc — 取消", uk: "Enter — підключитися · Esc — скасувати"), r(18, 136, w - 18, 156), pal().dim, DT_LEFT);
+            text(dc, t!("Enter — подключиться · Esc — отмена", "Enter — connect · Esc — cancel", vi: "Enter — kết nối · Esc — hủy", ja: "Enter — 接続 · Esc — キャンセル", pt: "Enter — conectar · Esc — cancelar", zh: "Enter — 连接 · Esc — 取消", es: "Enter — conectar · Esc — cancelar", de: "Enter — verbinden · Esc — abbrechen", fr: "Entrée — connecter · Échap — annuler", tr: "Enter - bağlan · Esc - iptal", tw: "Enter — 連線 · Esc — 取消", uk: "Enter — підключитися · Esc — скасувати"), r(18, 136, w - 18, 156), pal().dim, DT_LEFT);
         } else {
             let (rows, label, _) = wifi_rows();
             let conn = CONN.with_borrow(|c| c.as_ref().map(|c| (c.q, c.phy, c.rx, c.tx)));
@@ -88,17 +88,17 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
                 if nets.is_empty() {
                     SelectObject(dc, f_txt);
                     let label = if !NET_READY.get() {
-                        t!("Поиск сетей…", "Looking for networks…", ja: "ネットワークを検索中…", pt: "Procurando redes…", zh: "正在查找网络…", es: "Buscando redes…", tw: "正在尋找網路…", uk: "Пошук мереж…")
+                        t!("Поиск сетей…", "Looking for networks…", vi: "Đang tìm mạng…", ja: "ネットワークを検索中…", pt: "Procurando redes…", zh: "正在查找网络…", es: "Buscando redes…", tw: "正在尋找網路…", uk: "Пошук мереж…")
                     } else if on {
-                        t!("Рядом нет сетей", "No networks nearby", ja: "近くにネットワークがありません", pt: "Nenhuma rede por perto", zh: "附近没有网络", es: "No hay redes cerca", de: "Keine Netzwerke in der Nähe", fr: "Aucun réseau à proximité", tr: "Yakında ağ yok", tw: "附近沒有網路", uk: "Поблизу немає мереж")
+                        t!("Рядом нет сетей", "No networks nearby", vi: "Không có mạng nào gần đây", ja: "近くにネットワークがありません", pt: "Nenhuma rede por perto", zh: "附近没有网络", es: "No hay redes cerca", de: "Keine Netzwerke in der Nähe", fr: "Aucun réseau à proximité", tr: "Yakında ağ yok", tw: "附近沒有網路", uk: "Поблизу немає мереж")
                     } else {
-                        t!("Включите Wi‑Fi, чтобы увидеть сети", "Turn Wi‑Fi on to see networks", ja: "ネットワークを表示するには Wi‑Fi をオンにしてください", pt: "Ative o Wi‑Fi para ver as redes", zh: "开启 Wi‑Fi 以查看网络", es: "Activa el Wi‑Fi para ver las redes", de: "Wi‑Fi einschalten, um Netzwerke zu sehen", fr: "Activez le Wi‑Fi pour voir les réseaux", tr: "Ağları görmek için Wi-Fi'yi aç", tw: "開啟 Wi‑Fi 以檢視網路", uk: "Увімкніть Wi‑Fi, щоб побачити мережі")
+                        t!("Включите Wi‑Fi, чтобы увидеть сети", "Turn Wi‑Fi on to see networks", vi: "Bật Wi‑Fi để xem mạng", ja: "ネットワークを表示するには Wi‑Fi をオンにしてください", pt: "Ative o Wi‑Fi para ver as redes", zh: "开启 Wi‑Fi 以查看网络", es: "Activa el Wi‑Fi para ver las redes", de: "Wi‑Fi einschalten, um Netzwerke zu sehen", fr: "Activez le Wi‑Fi pour voir les réseaux", tr: "Ağları görmek için Wi-Fi'yi aç", tw: "開啟 Wi‑Fi 以檢視網路", uk: "Увімкніть Wi‑Fi, щоб побачити мережі")
                     };
                     text(dc, label, r(18, 70, w - 18, 110), pal().dim, DT_LEFT);
                 }
                 if let Some(ly) = label {
                     SelectObject(dc, f_small);
-                    text(dc, t!("Другие сети", "Other networks", ja: "その他のネットワーク", pt: "Outras redes", zh: "其他网络", es: "Otras redes", de: "Weitere Netzwerke", fr: "Autres réseaux", tr: "Diğer ağlar", tw: "其他網路", uk: "Інші мережі"), r(20, ly + 2, w - 16, ly + 22), pal().dim, DT_LEFT);
+                    text(dc, t!("Другие сети", "Other networks", vi: "Mạng khác", ja: "その他のネットワーク", pt: "Outras redes", zh: "其他网络", es: "Otras redes", de: "Weitere Netzwerke", fr: "Autres réseaux", tr: "Diğer ağlar", tw: "其他網路", uk: "Інші мережі"), r(20, ly + 2, w - 16, ly + 22), pal().dim, DT_LEFT);
                 }
                 // the connected network on its own card, the others together on one, split by hairlines
                 let others: Vec<usize> = (0..nets.len()).filter(|&i| !nets[i].connected).collect();
@@ -129,20 +129,20 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
                     wifi_glyph(dc, rc.left + sc(26), cy - sc(1), sc(16), lit, ink(arc), ink(mix(pal().dim, card, 0.55)), if n.connected && !online { 2 } else { 0 });
                     let saved = n.profile.is_some();
                     let (sub, sub_c) = if busy {
-                        (format!("{}{}", t!("Подключение", "Connecting", ja: "接続中", pt: "Conectando", zh: "正在连接", es: "Conectando", de: "Verbindung wird hergestellt", fr: "Connexion en cours", tr: "Bağlanıyor", tw: "正在連線", uk: "Підключення"), &"...."[..(now / 400 % 4) as usize]), pal().accent)
+                        (format!("{}{}", t!("Подключение", "Connecting", vi: "Đang kết nối", ja: "接続中", pt: "Conectando", zh: "正在连接", es: "Conectando", de: "Verbindung wird hergestellt", fr: "Connexion en cours", tr: "Bağlanıyor", tw: "正在連線", uk: "Підключення"), &"...."[..(now / 400 % 4) as usize]), pal().accent)
                     } else if n.connected {
                         let q = conn.map(|c| c.0).unwrap_or(n.q);
                         match conn {
-                            _ if !online => (t!("Подключено, без интернета", "Connected, no internet", ja: "接続済み、インターネットなし", pt: "Conectado, sem internet", zh: "已连接，无 Internet", es: "Conectado, sin internet", de: "Verbunden, kein Internet", fr: "Connecté, sans accès à Internet", tr: "Bağlı, internet yok", tw: "已連線，沒有網際網路", uk: "Підключено, без інтернету").into(), WARN),
+                            _ if !online => (t!("Подключено, без интернета", "Connected, no internet", vi: "Đã kết nối, không có internet", ja: "接続済み、インターネットなし", pt: "Conectado, sem internet", zh: "已连接，无 Internet", es: "Conectado, sin internet", de: "Verbunden, kein Internet", fr: "Connecté, sans accès à Internet", tr: "Bağlı, internet yok", tw: "已連線，沒有網際網路", uk: "Підключено, без інтернету").into(), WARN),
                             // under the pointer the line shows the link details instead
-                            Some((_, _, rx, tx)) if open => (format!("↓{rx} ↑{tx} {} · {}", t!("Мбит/с", "Mbps", ja: "Mbps", pt: "Mbps", zh: "Mbps", es: "Mbps", de: "Mbit/s", fr: "Mbit/s", tw: "Mbps", uk: "Мбіт/с"), auth_name(n.auth)), pal().dim),
-                            Some((_, phy, ..)) => (format!("{} · {phy} · {q}%", t!("Подключено", "Connected", ja: "接続済み", pt: "Conectado", zh: "已连接", es: "Conectado", de: "Verbunden", fr: "Connecté", tr: "Bağlı", tw: "已連線", uk: "Підключено")), pal().dim),
-                            None => (format!("{} · {q}%", t!("Подключено", "Connected", ja: "接続済み", pt: "Conectado", zh: "已连接", es: "Conectado", de: "Verbunden", fr: "Connecté", tr: "Bağlı", tw: "已連線", uk: "Підключено")), pal().dim),
+                            Some((_, _, rx, tx)) if open => (format!("↓{rx} ↑{tx} {} · {}", t!("Мбит/с", "Mbps", vi: "Mbps", ja: "Mbps", pt: "Mbps", zh: "Mbps", es: "Mbps", de: "Mbit/s", fr: "Mbit/s", tw: "Mbps", uk: "Мбіт/с"), auth_name(n.auth)), pal().dim),
+                            Some((_, phy, ..)) => (format!("{} · {phy} · {q}%", t!("Подключено", "Connected", vi: "Đã kết nối", ja: "接続済み", pt: "Conectado", zh: "已连接", es: "Conectado", de: "Verbunden", fr: "Connecté", tr: "Bağlı", tw: "已連線", uk: "Підключено")), pal().dim),
+                            None => (format!("{} · {q}%", t!("Подключено", "Connected", vi: "Đã kết nối", ja: "接続済み", pt: "Conectado", zh: "已连接", es: "Conectado", de: "Verbunden", fr: "Connecté", tr: "Bağlı", tw: "已連線", uk: "Підключено")), pal().dim),
                         }
                     } else if !n.secure {
-                        (t!("Открытая сеть", "Open network", ja: "オープン ネットワーク", pt: "Rede aberta", zh: "开放网络", es: "Red abierta", de: "Offenes Netzwerk", fr: "Réseau ouvert", tr: "Açık ağ", tw: "開放式網路", uk: "Відкрита мережа").into(), WARN)
+                        (t!("Открытая сеть", "Open network", vi: "Mạng mở", ja: "オープン ネットワーク", pt: "Rede aberta", zh: "开放网络", es: "Red abierta", de: "Offenes Netzwerk", fr: "Réseau ouvert", tr: "Açık ağ", tw: "開放式網路", uk: "Відкрита мережа").into(), WARN)
                     } else if saved {
-                        (t!("Сохранена", "Saved", ja: "保存済み", pt: "Salva", zh: "已保存", es: "Guardada", de: "Gespeichert", fr: "Enregistré", tr: "Kaydedildi", tw: "已儲存", uk: "Збережено").into(), pal().dim)
+                        (t!("Сохранена", "Saved", vi: "Đã lưu", ja: "保存済み", pt: "Salva", zh: "已保存", es: "Guardada", de: "Gespeichert", fr: "Enregistré", tr: "Kaydedildi", tw: "已儲存", uk: "Збережено").into(), pal().dim)
                     } else {
                         (String::new(), pal().dim)
                     };
@@ -170,7 +170,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
                             if let Some(&(ob, _)) = rs.iter().find(|(_, a)| matches!(a, Act::NetOff(_))) {
                                 g(Act::NetOff(i), ob, card, mix(card, BAD, 0.14), ob.bottom - ob.top);
                                 SelectObject(dc, f_semi);
-                                text(dc, t!("Отключиться", "Disconnect", ja: "切断", pt: "Desconectar", zh: "断开连接", es: "Desconectar", de: "Trennen", fr: "Déconnecter", tr: "Bağlantıyı kes", tw: "中斷連線", uk: "Відключитися"), ob, if hot(Act::NetOff(i)) { BAD } else { pal().dim }, DT_CENTER);
+                                text(dc, t!("Отключиться", "Disconnect", vi: "Ngắt kết nối", ja: "切断", pt: "Desconectar", zh: "断开连接", es: "Desconectar", de: "Trennen", fr: "Déconnecter", tr: "Bağlantıyı kes", tw: "中斷連線", uk: "Відключитися"), ob, if hot(Act::NetOff(i)) { BAD } else { pal().dim }, DT_CENTER);
                             }
                         } else {
                             SelectObject(dc, f_glyph);
@@ -178,7 +178,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
                         }
                     } else if open && !busy {
                         SelectObject(dc, f_semi);
-                        let action = if saved || !n.secure { t!("Подключить", "Connect", ja: "接続", pt: "Conectar", zh: "连接", es: "Conectar", de: "Verbinden", fr: "Connecter", tr: "Bağlan", tw: "連線", uk: "Підключити") } else { t!("Ввести пароль", "Enter password", ja: "パスワードを入力", pt: "Digite a senha", zh: "输入密码", es: "Escribe la contraseña", de: "Kennwort eingeben", fr: "Saisissez le mot de passe", tr: "Parolayı gir", tw: "輸入密碼", uk: "Ввести пароль") };
+                        let action = if saved || !n.secure { t!("Подключить", "Connect", vi: "Kết nối", ja: "接続", pt: "Conectar", zh: "连接", es: "Conectar", de: "Verbinden", fr: "Connecter", tr: "Bağlan", tw: "連線", uk: "Підключити") } else { t!("Ввести пароль", "Enter password", vi: "Nhập mật khẩu", ja: "パスワードを入力", pt: "Digite a senha", zh: "输入密码", es: "Escribe la contraseña", de: "Kennwort eingeben", fr: "Saisissez le mot de passe", tr: "Parolayı gir", tw: "輸入密碼", uk: "Ввести пароль") };
                         text(dc, action, RECT { left: rc.right - sc(130), right: rc.right - sc(16), ..rc }, pal().accent, DT_RIGHT);
                     } else if n.secure && !busy {
                         SelectObject(dc, f_gs);
@@ -190,7 +190,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
         if let Some(&(lr, la)) = rs.iter().find(|(_, a)| matches!(a, Act::Settings(_))) {
             g(la, lr, pal().bg, mix(pal().bg, pal().text, 0.05), sc(10));
             SelectObject(dc, f_txt);
-            text(dc, t!("Параметры сети", "Network settings", ja: "ネットワーク設定", pt: "Configurações de rede", zh: "网络设置", es: "Configuración de red", de: "Netzwerkeinstellungen", fr: "Paramètres réseau", tr: "Ağ ayarları", tw: "網路設定", uk: "Параметри мережі"), RECT { left: lr.left + sc(8), ..lr }, pal().accent, DT_LEFT);
+            text(dc, t!("Параметры сети", "Network settings", vi: "Cài đặt mạng", ja: "ネットワーク設定", pt: "Configurações de rede", zh: "网络设置", es: "Configuración de red", de: "Netzwerkeinstellungen", fr: "Paramètres réseau", tr: "Ağ ayarları", tw: "網路設定", uk: "Параметри мережі"), RECT { left: lr.left + sc(8), ..lr }, pal().accent, DT_LEFT);
             SelectObject(dc, f_gs);
             text(dc, "\u{E76C}", RECT { left: lr.right - sc(34), ..lr }, pal().dim, DT_CENTER); // chevron right
         }

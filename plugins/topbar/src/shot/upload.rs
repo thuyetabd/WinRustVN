@@ -61,9 +61,9 @@ pub(crate) unsafe fn upload_notice(bar: HWND) {
     let msg = match result {
         Ok(link) => {
             hist::set_text(bar, &link);
-            tf!("Загружено, ссылка в буфере обмена:\n{link}", "Uploaded, the link is on the clipboard:\n{link}", tw: "已上傳，連結已複製到剪貼簿：\n{link}", zh: "上传成功，链接已复制到剪贴板：\n{link}", es: "Subido, el enlace está en el portapapeles:\n{link}", uk: "Завантажено, посилання в буфері обміну:\n{link}")
+            tf!("Загружено, ссылка в буфере обмена:\n{link}", "Uploaded, the link is on the clipboard:\n{link}", vi: "Đã tải lên, liên kết nằm trên bảng tạm:\n{link}", tw: "已上傳，連結已複製到剪貼簿：\n{link}", zh: "上传成功，链接已复制到剪贴板：\n{link}", es: "Subido, el enlace está en el portapapeles:\n{link}", uk: "Завантажено, посилання в буфері обміну:\n{link}")
         }
-        Err(e) => tf!("Не удалось загрузить скриншот:\n{e}", "Could not upload the screenshot:\n{e}", tw: "無法上傳截圖：\n{e}", zh: "截图上传失败：\n{e}", es: "No se pudo subir la captura:\n{e}", uk: "Не вдалося завантажити знімок екрана:\n{e}"),
+        Err(e) => tf!("Не удалось загрузить скриншот:\n{e}", "Could not upload the screenshot:\n{e}", vi: "Không thể tải lên ảnh chụp màn hình:\n{e}", tw: "無法上傳截圖：\n{e}", zh: "截图上传失败：\n{e}", es: "No se pudo subir la captura:\n{e}", uk: "Не вдалося завантажити знімок екрана:\n{e}"),
     };
     say(bar, msg);
 }
@@ -77,9 +77,9 @@ pub(crate) unsafe fn clip_notice(bar: HWND) {
 fn saved_text(path: &str) -> String {
     let n = std::path::Path::new(path).file_name().unwrap_or_default().to_string_lossy();
     if n.is_empty() {
-        t!("Скриншот сделан", "Screenshot taken", tw: "已擷取螢幕畫面", zh: "已截图", es: "Captura realizada", uk: "Знімок екрана зроблено").to_string()
+        t!("Скриншот сделан", "Screenshot taken", vi: "Đã chụp ảnh màn hình", tw: "已擷取螢幕畫面", zh: "已截图", es: "Captura realizada", uk: "Знімок екрана зроблено").to_string()
     } else {
-        tf!("Скриншот сохранён: {n}", "Screenshot saved: {n}", ja: "スクリーンショットを保存しました: {n}", pt: "Captura de tela salva: {n}", zh: "截图已保存：{n}", es: "Captura guardada: {n}", de: "Screenshot gespeichert: {n}", fr: "Capture d’écran enregistrée : {n}", tr: "Ekran görüntüsü kaydedildi: {n}", tw: "截圖已儲存：{n}", uk: "Знімок екрана збережено: {n}")
+        tf!("Скриншот сохранён: {n}", "Screenshot saved: {n}", vi: "Đã lưu ảnh chụp màn hình: {n}", ja: "スクリーンショットを保存しました: {n}", pt: "Captura de tela salva: {n}", zh: "截图已保存：{n}", es: "Captura guardada: {n}", de: "Screenshot gespeichert: {n}", fr: "Capture d’écran enregistrée : {n}", tr: "Ekran görüntüsü kaydedildi: {n}", tw: "截圖已儲存：{n}", uk: "Знімок екрана збережено: {n}")
     }
 }
 
@@ -89,15 +89,15 @@ pub(crate) unsafe fn rec_notice(bar: HWND) {
     match result {
         Ok((path, why)) => {
             let n = std::path::Path::new(&path).file_name().unwrap_or_default().to_string_lossy().into_owned();
-            let saved = tf!("Запись сохранена: {n}", "Recording saved: {n}", ja: "録画を保存しました: {n}", pt: "Gravação salva: {n}", zh: "录制已保存：{n}", cs: "Nahrávka uložena: {n}", es: "Grabación guardada: {n}", de: "Aufnahme gespeichert: {n}", fr: "Enregistrement sauvegardé : {n}", tr: "Kayıt kaydedildi: {n}", tw: "錄影已儲存：{n}", ko: "녹화 저장됨: {n}", uk: "Запис збережено: {n}");
+            let saved = tf!("Запись сохранена: {n}", "Recording saved: {n}", vi: "Đã lưu bản ghi: {n}", ja: "録画を保存しました: {n}", pt: "Gravação salva: {n}", zh: "录制已保存：{n}", cs: "Nahrávka uložena: {n}", es: "Grabación guardada: {n}", de: "Aufnahme gespeichert: {n}", fr: "Enregistrement sauvegardé : {n}", tr: "Kayıt kaydedildi: {n}", tw: "錄影已儲存：{n}", ko: "녹화 저장됨: {n}", uk: "Запис збережено: {n}");
             let text = match why {
                 // it ended by itself: the file holds only what was recorded until then
-                Some(e) => tf!("Запись прервалась: {e}", "The recording broke off: {e}", ja: "録画が中断されました: {e}", pt: "A gravação foi interrompida: {e}", zh: "录制中断：{e}", cs: "Nahrávání se přerušilo: {e}", es: "La grabación se interrumpió: {e}", de: "Die Aufnahme brach ab: {e}", fr: "L’enregistrement s’est interrompu : {e}", tr: "Kayıt yarıda kesildi: {e}", tw: "錄影中斷：{e}", ko: "녹화가 중단됨: {e}", uk: "Запис перервався: {e}") + "\n" + &saved,
+                Some(e) => tf!("Запись прервалась: {e}", "The recording broke off: {e}", vi: "Bản ghi đã bị ngắt: {e}", ja: "録画が中断されました: {e}", pt: "A gravação foi interrompida: {e}", zh: "录制中断：{e}", cs: "Nahrávání se přerušilo: {e}", es: "La grabación se interrumpió: {e}", de: "Die Aufnahme brach ab: {e}", fr: "L’enregistrement s’est interrompu : {e}", tr: "Kayıt yarıda kesildi: {e}", tw: "錄影中斷：{e}", ko: "녹화가 중단됨: {e}", uk: "Запис перервався: {e}") + "\n" + &saved,
                 None => saved,
             };
             notice_as(bar, &path, text, true);
         }
-        Err(e) => say(bar, tf!("Не удалось записать экран:\n{e}", "Could not record the screen:\n{e}", ja: "画面を録画できませんでした:\n{e}", pt: "Não foi possível gravar a tela:\n{e}", zh: "无法录制屏幕：\n{e}", cs: "Obrazovku se nepodařilo nahrát:\n{e}", es: "No se pudo grabar la pantalla:\n{e}", de: "Der Bildschirm konnte nicht aufgenommen werden:\n{e}", fr: "Impossible d’enregistrer l’écran :\n{e}", tr: "Ekran kaydedilemedi:\n{e}", tw: "無法錄製螢幕：\n{e}", ko: "화면을 녹화할 수 없습니다:\n{e}", uk: "Не вдалося записати екран:\n{e}")),
+        Err(e) => say(bar, tf!("Не удалось записать экран:\n{e}", "Could not record the screen:\n{e}", vi: "Không thể quay màn hình:\n{e}", ja: "画面を録画できませんでした:\n{e}", pt: "Não foi possível gravar a tela:\n{e}", zh: "无法录制屏幕：\n{e}", cs: "Obrazovku se nepodařilo nahrát:\n{e}", es: "No se pudo grabar la pantalla:\n{e}", de: "Der Bildschirm konnte nicht aufgenommen werden:\n{e}", fr: "Impossible d’enregistrer l’écran :\n{e}", tr: "Ekran kaydedilemedi:\n{e}", tw: "無法錄製螢幕：\n{e}", ko: "화면을 녹화할 수 없습니다:\n{e}", uk: "Не вдалося записати екран:\n{e}")),
     }
 }
 
@@ -110,7 +110,7 @@ pub(super) fn is_video(file: &std::path::Path) -> bool {
 pub(crate) unsafe fn screenshot_notice(bar: HWND, window: bool) {
     match if window { window_shot() } else { screenshot() } {
         Some(path) => notice(bar, &path, saved_text(&path)),
-        None => say(bar, t!("Не удалось сделать скриншот", "Could not take a screenshot", ja: "スクリーンショットを撮影できませんでした", pt: "Não foi possível capturar a tela", zh: "无法截图", es: "No se pudo hacer la captura de pantalla", de: "Screenshot konnte nicht erstellt werden", fr: "Impossible de prendre une capture d’écran", tr: "Ekran görüntüsü alınamadı", tw: "無法擷取螢幕畫面", uk: "Не вдалося зробити знімок екрана").to_string()),
+        None => say(bar, t!("Не удалось сделать скриншот", "Could not take a screenshot", vi: "Không thể chụp ảnh màn hình", ja: "スクリーンショットを撮影できませんでした", pt: "Não foi possível capturar a tela", zh: "无法截图", es: "No se pudo hacer la captura de pantalla", de: "Screenshot konnte nicht erstellt werden", fr: "Impossible de prendre une capture d’écran", tr: "Ekran görüntüsü alınamadı", tw: "無法擷取螢幕畫面", uk: "Не вдалося зробити знімок екрана").to_string()),
     }
 }
 

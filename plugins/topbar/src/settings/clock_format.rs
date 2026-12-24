@@ -35,7 +35,7 @@ fn save(f: Format) {
     let flags = f.seconds as u8 | (f.weekday as u8) << 1 | (f.inline as u8) << 2 | (f.date_first as u8) << 3;
     let path = path();
     if !path.is_some_and(|p| std::fs::write(p, [1, f.hour, f.date, flags]).is_ok()) {
-        unsafe { MessageBoxW(WIN.get(), wide(t!("Не удалось сохранить", "Could not save", tw: "無法儲存", zh: "无法保存", ja: "保存できません", ko: "저장 실패", de: "Speichern fehlgeschlagen", fr: "Échec de l’enregistrement", es: "Error al guardar", pt: "Falha ao salvar", cs: "Nelze uložit", tr: "Kaydedilemedi", uk: "Не вдалося зберегти")).as_ptr(), wide(label()).as_ptr(), MB_ICONERROR); }
+        unsafe { MessageBoxW(WIN.get(), wide(t!("Не удалось сохранить", "Could not save", vi: "Không thể lưu", tw: "無法儲存", zh: "无法保存", ja: "保存できません", ko: "저장 실패", de: "Speichern fehlgeschlagen", fr: "Échec de l’enregistrement", es: "Error al guardar", pt: "Falha ao salvar", cs: "Nelze uložit", tr: "Kaydedilemedi", uk: "Не вдалося зберегти")).as_ptr(), wide(label()).as_ptr(), MB_ICONERROR); }
         return;
     }
     CURRENT.set(f);
@@ -96,28 +96,28 @@ pub(crate) fn seconds() -> bool {
 }
 
 pub(super) fn label() -> &'static str {
-    t!("Часы", "Clock", tw: "時鐘", zh: "时钟", ja: "時計", ko: "시계", de: "Uhr", fr: "Horloge", es: "Reloj", pt: "Relógio", cs: "Hodiny", tr: "Saat", uk: "Годинник")
+    t!("Часы", "Clock", vi: "Đồng hồ", tw: "時鐘", zh: "时钟", ja: "時計", ko: "시계", de: "Uhr", fr: "Horloge", es: "Reloj", pt: "Relógio", cs: "Hodiny", tr: "Saat", uk: "Годинник")
 }
 
 pub(super) fn rows() -> Vec<Row> {
     let f = CURRENT.get();
-    let system = t!("По умолчанию", "Default", tw: "預設", zh: "默认", ja: "既定", ko: "기본값", de: "Standard", fr: "Par défaut", es: "Predeterminado", pt: "Padrão", cs: "Výchozí", tr: "Varsayılan", uk: "Типово");
+    let system = t!("По умолчанию", "Default", vi: "Mặc định", tw: "預設", zh: "默认", ja: "既定", ko: "기본값", de: "Standard", fr: "Par défaut", es: "Predeterminado", pt: "Padrão", cs: "Výchozí", tr: "Varsayılan", uk: "Типово");
     let (a, b) = unsafe { clock_texts() };
     let mut rows = vec![
-        head(t!("Пример", "Preview", tw: "預覽", zh: "预览", ja: "プレビュー", ko: "미리 보기", de: "Vorschau", fr: "Aperçu", es: "Vista previa", pt: "Prévia", cs: "Náhled", tr: "Önizleme", uk: "Перегляд")),
+        head(t!("Пример", "Preview", vi: "Xem trước", tw: "預覽", zh: "预览", ja: "プレビュー", ko: "미리 보기", de: "Vorschau", fr: "Aperçu", es: "Vista previa", pt: "Prévia", cs: "Náhled", tr: "Önizleme", uk: "Перегляд")),
         Row::new(if b.is_empty() { a } else { format!("{a}\n{b}") }, Kind::Note, |_| {}),
-        choice(t!("Время", "Time", tw: "時間", zh: "时间", ja: "時刻", ko: "시간", de: "Zeit", fr: "Heure", es: "Hora", pt: "Hora", cs: "Čas", tr: "Zaman", uk: "Час"), &[(0, system.into()), (12, "12 h".into()), (24, "24 h".into())], f.hour,
+        choice(t!("Время", "Time", vi: "Giờ", tw: "時間", zh: "时间", ja: "時刻", ko: "시간", de: "Zeit", fr: "Heure", es: "Hora", pt: "Hora", cs: "Čas", tr: "Zaman", uk: "Час"), &[(0, system.into()), (12, "12 h".into()), (24, "24 h".into())], f.hour,
             move |hour| save(Format { hour, ..f })),
-        choice(t!("Дата", "Date", tw: "日期", zh: "日期", ja: "日付", ko: "날짜", de: "Datum", fr: "Date", es: "Fecha", pt: "Data", cs: "Datum", tr: "Tarih", uk: "Дата"), &[(0, system.into()), (1, "Y-M-D".into()), (2, "D/M/Y".into()), (3, t!("ROC", "ROC", tw: "民國", zh: "民国", ja: "民国", ko: "ROC", de: "ROC", fr: "ROC", es: "ROC", pt: "ROC", cs: "ROC", tr: "ROC", uk: "ROC").into())], f.date,
+        choice(t!("Дата", "Date", vi: "Ngày", tw: "日期", zh: "日期", ja: "日付", ko: "날짜", de: "Datum", fr: "Date", es: "Fecha", pt: "Data", cs: "Datum", tr: "Tarih", uk: "Дата"), &[(0, system.into()), (1, "Y-M-D".into()), (2, "D/M/Y".into()), (3, t!("ROC", "ROC", vi: "ROC", tw: "民國", zh: "民国", ja: "民国", ko: "ROC", de: "ROC", fr: "ROC", es: "ROC", pt: "ROC", cs: "ROC", tr: "ROC", uk: "ROC").into())], f.date,
             move |date| save(Format { date, ..f })),
     ];
     if f.hour != 0 {
-        rows.push(toggle(t!("Секунды", "Seconds", tw: "顯示秒數", zh: "显示秒数", ja: "秒を表示", ko: "초 표시", de: "Sekunden", fr: "Secondes", es: "Segundos", pt: "Segundos", cs: "Sekundy", tr: "Saniye", uk: "Секунди"), f.seconds, move || save(Format { seconds: !f.seconds, ..f })));
+        rows.push(toggle(t!("Секунды", "Seconds", vi: "Giây", tw: "顯示秒數", zh: "显示秒数", ja: "秒を表示", ko: "초 표시", de: "Sekunden", fr: "Secondes", es: "Segundos", pt: "Segundos", cs: "Sekundy", tr: "Saniye", uk: "Секунди"), f.seconds, move || save(Format { seconds: !f.seconds, ..f })));
     }
     rows.extend([
-        toggle(t!("День недели", "Weekday", tw: "顯示星期", zh: "显示星期", ja: "曜日", ko: "요일", de: "Wochentag", fr: "Jour de la semaine", es: "Día de la semana", pt: "Dia da semana", cs: "Den v týdnu", tr: "Haftanın günü", uk: "День тижня"), f.weekday, move || save(Format { weekday: !f.weekday, ..f })),
-        toggle(t!("Сначала дата", "Date first", tw: "日期在前", zh: "日期在前", ja: "日付を先に表示", ko: "날짜 먼저", de: "Datum zuerst", fr: "Date en premier", es: "Fecha primero", pt: "Data primeiro", cs: "Nejdříve datum", tr: "Önce tarih", uk: "Спочатку дата"), f.date_first, move || save(Format { date_first: !f.date_first, ..f })),
-        toggle(t!("В одну строку", "Single line", tw: "合併成一行", zh: "合并为一行", ja: "1 行で表示", ko: "한 줄", de: "Eine Zeile", fr: "Une ligne", es: "Una línea", pt: "Uma linha", cs: "Jeden řádek", tr: "Tek satır", uk: "Один рядок"), f.inline, move || save(Format { inline: !f.inline, ..f })),
+        toggle(t!("День недели", "Weekday", vi: "Thứ trong tuần", tw: "顯示星期", zh: "显示星期", ja: "曜日", ko: "요일", de: "Wochentag", fr: "Jour de la semaine", es: "Día de la semana", pt: "Dia da semana", cs: "Den v týdnu", tr: "Haftanın günü", uk: "День тижня"), f.weekday, move || save(Format { weekday: !f.weekday, ..f })),
+        toggle(t!("Сначала дата", "Date first", vi: "Ngày trước", tw: "日期在前", zh: "日期在前", ja: "日付を先に表示", ko: "날짜 먼저", de: "Datum zuerst", fr: "Date en premier", es: "Fecha primero", pt: "Data primeiro", cs: "Nejdříve datum", tr: "Önce tarih", uk: "Спочатку дата"), f.date_first, move || save(Format { date_first: !f.date_first, ..f })),
+        toggle(t!("В одну строку", "Single line", vi: "Một dòng", tw: "合併成一行", zh: "合并为一行", ja: "1 行で表示", ko: "한 줄", de: "Eine Zeile", fr: "Une ligne", es: "Una línea", pt: "Uma linha", cs: "Jeden řádek", tr: "Tek satır", uk: "Один рядок"), f.inline, move || save(Format { inline: !f.inline, ..f })),
     ]);
     rows
 }
